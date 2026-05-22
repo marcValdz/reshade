@@ -139,8 +139,8 @@ void reshade::runtime::build_font_atlas()
 {
 	_imgui_context->Style.FontSizeBase = _font_size;
 	// Adjust default font size based on the vertical resolution
-	if (float &font_scale = _imgui_context->Style.FontScaleMain; font_scale == 0.0f)
-		font_scale = _height >= 2160 ? 2.0f : _height >= 1440 ? 1.5f : 1.0f;
+	// if (float &font_scale = _imgui_context->Style.FontScaleMain; font_scale == 0.0f)
+	// 	font_scale = _height >= 2160 ? 2.0f : _height >= 1440 ? 1.5f : 1.0f;
 
 	if (!_rebuild_font_atlas)
 		return;
@@ -331,8 +331,7 @@ void reshade::runtime::load_config_gui(const ini_file &config)
 	config.get("STYLE", "EditorStyleIndex", _editor_style_index);
 	config.get("STYLE", "Font", _font_path);
 	config.get("STYLE", "FontSize", _font_size);
-	if (!config.get("STYLE", "FontScale", _imgui_context->Style.FontScaleMain) && _font_size == 13.0f)
-		_imgui_context->Style.FontScaleMain = 0.0f;
+	config.get("STYLE", "FontScale", _imgui_context->Style.FontScaleMain);
 	config.get("STYLE", "FPSScale", _fps_scale);
 	config.get("STYLE", "FrameRounding", imgui_style.FrameRounding);
 	config.get("STYLE", "GrabRounding", imgui_style.GrabRounding);
@@ -3034,7 +3033,7 @@ void reshade::runtime::draw_gui_addons()
 	ImGui::AlignTextToFramePadding();
 	ImGui::TextUnformatted(_("This build of ReShade has only limited add-on functionality."));
 #else
-	std::filesystem::path addon_search_path = L".\\";
+	std::filesystem::path addon_search_path = L".\\**";
 	config.get("ADDON", "AddonPath", addon_search_path);
 	if (imgui::directory_input_box(_("Add-on search path"), addon_search_path, _file_selection_path))
 		config.set("ADDON", "AddonPath", addon_search_path);
