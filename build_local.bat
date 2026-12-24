@@ -12,6 +12,10 @@ if exist "res\version.h" (
     del /f /q "res\version.h"
     echo   Deleted res\version.h ^(regenerated from git tag on next build^)
 )
+if exist "deps\glad\target" (
+    rd /s /q "deps\glad\target"
+    echo   Deleted deps\glad\target\ ^(GL loader is regenerated on next build^)
+)
 if exist "bin" (
     rd /s /q "bin"
     echo   Deleted bin\
